@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    environment:
+      # Points to your locally-running Ollama instance on the host machine.
+      # host.docker.internal resolves to the host on Docker Desktop (Windows/Mac).
+      # On Linux, the extra_hosts entry below maps this name to the host gateway.
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=llama3.2
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./asteroids_data.csv:/app/asteroids_data.csv:ro
+      - ./neo_v2.csv:/app/neo_v2.csv:ro
+      - ./Stars.csv:/app/Stars.csv:ro
+      - ./app:/app/app

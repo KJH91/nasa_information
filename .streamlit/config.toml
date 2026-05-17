@@ -1,0 +1,13 @@
+[theme]
+primaryColor = "#3B82F6"
+backgroundColor = "#05080F"
+secondaryBackgroundColor = "#0C1120"
+textColor = "#E8EDF5"
+font = "sans serif"
+
+[server]
+maxUploadSize = 50
+enableXsrfProtection = true
+
+[client]
+showSidebarNavigation = true
